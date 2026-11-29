@@ -1,0 +1,22 @@
+# Dare Wall worker settings. By Astra. Built with Claude Opus 5.5 (claude-opus-5-5), 2026-11-28.
+# Setup steps: dare-wall-setup-20261128.md (same folder).
+name = "dare-wall"
+main = "dare-wall-20261128.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Only pages from these addresses can add to the wall or read it from a browser.
+ALLOWED_ORIGINS = "https://findastra.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dare-wall"
+database_id = "PASTE-THE-ID-FROM-wrangler-d1-create-HERE"
+
+# Five wall entries per minute per connection, counted by Cloudflare (this code stores no IP).
+[[ratelimits]]
+name = "FELL_LIMIT"
+namespace_id = "1128"
+  [ratelimits.simple]
+  limit = 5
+  period = 60

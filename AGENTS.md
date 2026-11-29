@@ -17,3 +17,5 @@ Pictures moved to the hub (one art source, Flash Audit A58, Astra 2026-10-18): e
 Unified footer (the Astra's PetOS footer box from PET-PROGRAM-FRAMEWORK.md section 3, item 9, copied from the hub's generated pet program page) added below the page footer in index.html, content.html and ghost-protocol-20261008.html: Claude Opus 5.5, 2026-11-09. The private copy, Am I a Ghost?, has the same footer.
 
 Audit fixes (2026-11-11): fonts served from fonts/ (OFL), 24 px tap targets, readable eyebrow text, tier names as headings, a page description, and README "How to open it" with a worksheet picture: Claude Opus 5.5, 2026-11-11.
+
+I DARE YOU sticker page (`dare-20261128.html`) and its Dare Wall worker (`worker/`, Cloudflare Worker + D1): Claude Opus 5.5, 2026-11-28. The wall stores only fixed-list device, OS and browser labels, battery and time; never an IP, location or name. Keep it that way. Everything the worker returns is rendered with textContent.

@@ -21,3 +21,4 @@ Audit fixes (2026-11-11): fonts served from fonts/ (OFL), 24 px tap targets, rea
 I DARE YOU sticker page (`dare-20261128.html`) and its Dare Wall worker (`worker/`, Cloudflare Worker + D1): Claude Opus 5.5, 2026-11-28. The wall stores only fixed-list device, OS and browser labels, battery and time; never an IP, location or name. Keep it that way. Everything the worker returns is rendered with textContent.
 
 Compact phone header and one-line footer (changes/compact-header-footer-20261128.md): Claude Opus 5.5, 2026-11-28.
+Pass marks (✓ passing, ✗ leaking, — can't hide, site's job) and a "fixable leaks closed" score on What This Page Can See About You, plus a clock-based VPN check, in all three pages: Claude Opus 5.5, 2026-11-28. See changes/footprint-pass-marks-20261128.md.

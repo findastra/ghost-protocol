@@ -83,23 +83,11 @@ This is intentionally framed as privacy education, not a pass/fail audit — mos
 
 **Is 39 widgets "enough"?** Pretty close to as far as this idea sensibly goes — it now covers every category a plain webpage can genuinely check: your network/location, your exact hardware and rendering fingerprint (including the classic canvas-fingerprint and WebRTC-leak tricks trackers actually use), and every real browser-exposed privacy signal, including the newer Global Privacy Control alongside the older Do Not Track. Going meaningfully further would mean padding with near-duplicate or purely trivial signals rather than anything new — so this is treated as the practical ceiling unless something genuinely different comes to mind.
 
-## I DARE YOU: the sticker page
+## I DARE YOU
 
-[`dare-20261128.html`](dare-20261128.html) is the page the **I DARE YOU** QR sticker opens
-([findastra.github.io/ghost-protocol/dare-20261128.html](https://findastra.github.io/ghost-protocol/dare-20261128.html)).
-Black and red, and it calls you an idiot: a red bar across the top counts how many people fell for it, then the page
-shows the visitor what one scan of a stranger's sticker exposes (IP, rough city, provider, VPN check, device, exact
-Android model where Chrome reports it, OS and browser versions, battery, screen, graphics chip, specs, languages, dark
-mode, tracking signals, canvas fingerprint), four rules for not doing it again, a link back to the checklist, and at
-the very bottom the **Wall of Idiots**: the newest 25 people who fell for it.
-
-- **What it keeps:** one line per visitor for the wall (device, OS, browser, battery, time), and the count. No IP,
-  location or name is stored. Visitors can take their own line down ("Get me off the wall"); the count keeps them.
-- **Backend:** the count and the wall live in a small Cloudflare Worker with a D1 database, in [`worker/`](worker/).
-  Setup takes about 5 minutes: [worker/dare-wall-setup-20261128.md](worker/dare-wall-setup-20261128.md).
-- **Until the worker is set up** the page runs in preview mode: the reveal works, the count shows `???` and the wall
-  shows rows marked "Sample".
-- Not in search results (`noindex`), so the only way in is the sticker.
+The I DARE YOU sticker page moved to its own repo, [findastra/i-dare-you](https://github.com/findastra/i-dare-you),
+at [findastra.github.io/i-dare-you](https://findastra.github.io/i-dare-you/) (2026-11-28). `dare-20261128.html` here only
+forwards there.
 
 ## How state works
 

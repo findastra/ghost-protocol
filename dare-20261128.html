@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I Dare You</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="You scanned a stranger's QR sticker. Here is what that one scan shows about you.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080505">
+<!-- The I DARE YOU sticker page. A dare, not a scam: see "What this page kept" below and worker/dare-wall-20261128.js.
+     By Astra. Built with Claude Opus 5.5 (claude-opus-5-5), 2026-11-28. Part of Ghost Protocol. -->
+<style>
+  /* Fonts are served from this site (fonts/). Anton: SIL OFL 1.1 (fonts/anton-ofl-20261128.txt). Permanent Marker:
+     Apache 2.0 (fonts/permanent-marker-apache-20261128.txt). JetBrains Mono: SIL OFL 1.1. */
+  @font-face{font-family:'Anton'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/anton-latin-400-normal-20261128.woff2') format('woff2');}
+  @font-face{font-family:'Permanent Marker'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/permanent-marker-latin-400-normal-20261128.woff2') format('woff2');}
+  @font-face{font-family:'JetBrains Mono'; font-style:normal; font-weight:400; font-display:swap; src:url('fonts/jetbrains-mono-latin-400-normal-20261111.woff2') format('woff2');}
+  @font-face{font-family:'JetBrains Mono'; font-style:normal; font-weight:700; font-display:swap; src:url('fonts/jetbrains-mono-latin-700-normal-20261111.woff2') format('woff2');}
+
+  /* Layout: a red ticker with the count, the dare crossed out, the evidence against you, the lesson, then the wall. */
+  :root{
+    --ink:#080505;
+    --ink-2:#120808;
+    --line:#3d0c0c;
+    --red:#ff1f1f;
+    --blood:#8f0000;
+    --bone:#f4ece6;
+    --ash:#a3928c;
+    --display:'Anton', Impact, 'Arial Narrow', 'Helvetica Neue', sans-serif;
+    --marker:'Permanent Marker', 'Comic Sans MS', 'Chalkboard SE', cursive;
+    --mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color-scheme:dark;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:var(--mono);
+    font-size:15px;
+    line-height:1.5;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:50; opacity:.09; mix-blend-mode:screen;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top, 0px); z-index:30; background:var(--red);}
+  ::selection{background:var(--red); color:var(--ink);}
+  a{color:var(--red);}
+  a:focus-visible, button:focus-visible{outline:3px solid var(--bone); outline-offset:3px;}
+  .wrap{
+    max-width:980px; margin:0 auto;
+    padding-left:max(16px, env(safe-area-inset-left, 0px));
+    padding-right:max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* ---------- the count, always on top ---------- */
+  .ticker{
+    position:sticky; top:env(safe-area-inset-top, 0px); z-index:20;
+    background:var(--red); color:var(--ink);
+    font-family:var(--display); text-transform:uppercase; letter-spacing:.02em;
+    font-size:clamp(1.15rem, 4.6vw, 1.6rem); line-height:1;
+    overflow:hidden; white-space:nowrap;
+    border-bottom:3px solid var(--ink);
+  }
+  .ticker-track{display:inline-flex; gap:1.2rem; padding-block:.55rem; animation:crawl 22s linear infinite;}
+  .ticker-item{display:inline-flex; align-items:center; gap:1.2rem;}
+  .ticker-item::after{content:""; width:.5em; height:.5em; background:var(--ink); transform:rotate(45deg);}
+  .ticker-item b{font-weight:400; font-variant-numeric:tabular-nums;}
+  @keyframes crawl{to{transform:translateX(-50%);}}
+
+  /* ---------- hero ---------- */
+  .hero{padding-block:2.2rem 2.6rem; border-bottom:1px solid var(--line);}
+  .eyebrow{
+    font-family:var(--display); text-transform:uppercase; letter-spacing:.14em; color:var(--red);
+    font-size:.95rem; margin:0 0 .6rem;
+  }
+  .dare{
+    position:relative; display:inline-block; margin:0;
+    font-family:var(--display); font-weight:400; text-transform:uppercase;
+    font-size:clamp(4.4rem, 25vw, 11.5rem); line-height:.84; letter-spacing:-.01em;
+    color:var(--bone);
+  }
+  .dare::after{
+    content:""; position:absolute; left:-4%; right:-4%; top:47%; height:.16em;
+    background:var(--red); transform:rotate(-9deg) scaleX(1); transform-origin:left center;
+    box-shadow:0 0 0 .04em var(--ink);
+    animation:strike .42s cubic-bezier(.7,0,.3,1) .35s both;
+  }
+  @keyframes strike{from{transform:rotate(-9deg) scaleX(0);} to{transform:rotate(-9deg) scaleX(1);}}
+  .did{
+    margin:1.1rem 0 0; font-family:var(--display); text-transform:uppercase;
+    font-size:clamp(2.3rem, 11.5vw, 5.4rem); line-height:.92; text-wrap:balance;
+    animation:jolt .5s steps(2) .85s both;
+  }
+  .did em{font-style:normal; color:var(--red);}
+  @keyframes jolt{
+    0%{transform:translate(0,0);} 20%{transform:translate(-6px,2px);} 40%{transform:translate(5px,-3px);}
+    60%{transform:translate(-3px,1px);} 80%{transform:translate(2px,-1px);} 100%{transform:translate(0,0);}
+  }
+  .scrawl{
+    display:inline-block; margin:1rem 0 0; transform:rotate(-4deg); transform-origin:left;
+    font-family:var(--marker); color:var(--red); font-size:clamp(2.2rem, 11vw, 4.2rem); line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .scrawl small{display:block; font-size:.42em; color:var(--bone); margin-top:.35rem;}
+  .lede{max-width:60ch; margin:1.6rem 0 0; font-size:1rem; color:var(--bone);}
+  .lede strong{color:var(--red); font-weight:700;}
+  .stare{margin:1rem 0 0; color:var(--ash); font-size:.85rem; font-variant-numeric:tabular-nums;}
+  .stare b{color:var(--bone); font-weight:700;}
+
+  /* ---------- evidence ---------- */
+  .evidence{padding-block:2.4rem 1rem;}
+  .section-title{
+    margin:0; font-family:var(--display); font-weight:400; text-transform:uppercase;
+    font-size:clamp(2.1rem, 9vw, 3.6rem); line-height:.95; text-wrap:balance;
+  }
+  .section-title em{font-style:normal; color:var(--red);}
+  .exhibit{margin-top:2rem;}
+  .exhibit-head{display:flex; align-items:baseline; gap:.75rem; flex-wrap:wrap; margin-bottom:.8rem;}
+  .exhibit-tag{
+    font-family:var(--display); text-transform:uppercase; letter-spacing:.12em; font-size:.85rem;
+    background:var(--red); color:var(--ink); padding:.15rem .5rem;
+  }
+  .exhibit-head h3{margin:0; font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:1.55rem; letter-spacing:.02em;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 10.5rem), 1fr)); gap:.6rem;}
+  .tile{
+    min-width:0; padding:.85rem .9rem .8rem; background:var(--ink-2); border:1px solid var(--line);
+    display:flex; flex-direction:column; gap:.3rem;
+  }
+  .tile-label{font-family:var(--display); text-transform:uppercase; letter-spacing:.1em; font-size:.82rem; color:var(--red);}
+  .tile-value{font-size:1.08rem; font-weight:700; color:var(--bone); overflow-wrap:anywhere; font-variant-numeric:tabular-nums;}
+  .tile-snark{font-family:var(--marker); font-size:.98rem; line-height:1.25; color:var(--ash);}
+  .tile-snark:empty{display:none;}
+  .tile.wide{grid-column:1 / -1;}
+  .tile.hot{background:var(--red); border-color:var(--red);}
+  .tile.hot .tile-label, .tile.hot .tile-value, .tile.hot .tile-snark{color:var(--ink);}
+
+  /* ---------- lesson ---------- */
+  .lesson{margin-top:2.4rem; padding-block:2.4rem; border-top:3px solid var(--red); border-bottom:1px solid var(--line);}
+  .rules{list-style:none; margin:1.4rem 0 0; padding:0; display:grid; gap:.9rem; max-width:62ch;}
+  .rules li{padding-left:1rem; border-left:4px solid var(--red);}
+  .rules b{display:block; font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.03em; font-size:1.2rem;}
+  .rules span{color:var(--ash);}
+  .rules code{font-family:var(--mono); color:var(--bone); overflow-wrap:anywhere;}
+  .cta{
+    display:inline-flex; align-items:center; gap:.6rem; margin-top:1.8rem;
+    background:var(--red); color:var(--ink); text-decoration:none;
+    font-family:var(--display); text-transform:uppercase; letter-spacing:.04em; font-size:clamp(1.3rem, 5.5vw, 1.8rem);
+    padding:.7rem 1.1rem; border:3px solid var(--red); box-shadow:6px 6px 0 var(--blood);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .cta:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--blood);}
+  .cta:active{transform:translate(3px,3px); box-shadow:2px 2px 0 var(--blood);}
+  .kept{margin-top:2rem; padding:1rem 1.1rem; border:1px dashed var(--ash); max-width:62ch;}
+  .kept h3{margin:0 0 .4rem; font-family:var(--display); font-weight:400; text-transform:uppercase; letter-spacing:.06em; font-size:1.1rem;}
+  .kept p{margin:0; color:var(--ash); font-size:.92rem;}
+  .kept p + p{margin-top:.5rem;}
+  .kept strong{color:var(--bone);}
+  .btn{
+    margin-top:.9rem; min-height:44px; padding:.55rem .9rem; cursor:pointer;
+    background:transparent; color:var(--bone); border:2px solid var(--bone);
+    font-family:var(--display); text-transform:uppercase; letter-spacing:.06em; font-size:1rem;
+  }
+  .btn:hover{background:var(--bone); color:var(--ink);}
+  .btn:disabled{opacity:.6; cursor:default; background:transparent; color:var(--ash); border-color:var(--ash);}
+
+  /* ---------- wall of idiots ---------- */
+  .wall{padding-block:2.4rem 3rem;}
+  .wall-sub{margin:.7rem 0 0; color:var(--ash); max-width:62ch; font-size:.92rem;}
+  .notice{margin:1rem 0 0; padding:.6rem .8rem; background:var(--ink-2); border-left:4px solid var(--red); font-size:.88rem; color:var(--bone); max-width:62ch;}
+  .wall-list{list-style:none; margin:1.2rem 0 0; padding:0; border-top:1px solid var(--line);}
+  .row{
+    display:grid; grid-template-columns:auto 1fr auto; gap:.15rem .8rem; align-items:baseline;
+    padding:.7rem .2rem; border-bottom:1px solid var(--line);
+  }
+  .row-n{font-family:var(--display); color:var(--red); font-size:1.25rem; font-variant-numeric:tabular-nums; grid-row:span 2;}
+  .row-dev{font-weight:700; min-width:0; overflow-wrap:anywhere;}
+  .row-when{color:var(--ash); font-size:.8rem; text-align:right; white-space:nowrap;}
+  .row-meta{grid-column:2 / 4; color:var(--ash); font-size:.84rem; min-width:0;}
+  .row-tag{
+    display:inline-block; margin-left:.4rem; padding:0 .35rem; vertical-align:2px;
+    font-family:var(--display); letter-spacing:.08em; font-size:.75rem; text-transform:uppercase;
+    background:var(--bone); color:var(--ink);
+  }
+  .row.me{background:var(--red); border-bottom-color:var(--red); padding-inline:.6rem;}
+  .row.me .row-n, .row.me .row-dev, .row.me .row-when, .row.me .row-meta{color:var(--ink);}
+  .row.me .row-tag{background:var(--ink); color:var(--red);}
+  .row.sample .row-tag{background:transparent; color:var(--ash); border:1px solid var(--ash);}
+  .empty{padding:1rem .2rem; color:var(--ash); font-family:var(--marker); font-size:1.15rem;}
+
+  footer{padding-block:1.4rem 2rem; border-top:1px solid var(--line); color:var(--ash); font-size:.8rem;}
+  footer a{color:var(--bone);}
+
+  @media (prefers-reduced-motion: reduce){
+    .ticker-track, .dare::after, .did{animation:none;}
+    .cta{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker" role="status" aria-live="polite">
+  <div class="ticker-track" id="ticker" aria-hidden="true"></div>
+  <span class="visually-hidden" id="ticker-text" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">People who fell for it: counting</span>
+</div>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">You scanned a stranger's sticker</p>
+      <h1 class="dare">I dare you</h1>
+      <p class="did">You <em>actually</em> did it.</p>
+      <p class="scrawl" id="scrawl">idiot #<span id="me-n">…</span><small id="me-note"></small></p>
+      <p class="lede">You pointed your camera at a sticker from a total stranger and opened whatever it said. This is what the stranger's page can see about you right now. <strong>It didn't ask. You didn't tap anything.</strong></p>
+      <p class="stare">You've been reading about yourself for <b id="stare">0:00</b></p>
+    </div>
+  </section>
+
+  <section class="evidence" aria-labelledby="evidence-title">
+    <div class="wrap">
+      <h2 class="section-title" id="evidence-title">The evidence against <em>you</em></h2>
+
+      <div class="exhibit">
+        <div class="exhibit-head"><span class="exhibit-tag">Exhibit A</span><h3>Where you are</h3></div>
+        <div class="grid" id="g-where"></div>
+      </div>
+      <div class="exhibit">
+        <div class="exhibit-head"><span class="exhibit-tag">Exhibit B</span><h3>What you're holding</h3></div>
+        <div class="grid" id="g-device"></div>
+      </div>
+      <div class="exhibit">
+        <div class="exhibit-head"><span class="exhibit-tag">Exhibit C</span><h3>Your habits</h3></div>
+        <div class="grid" id="g-habits"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lesson" aria-labelledby="lesson-title">
+    <div class="wrap">
+      <h2 class="section-title" id="lesson-title">Don't be idiot <em id="next-n">#next</em></h2>
+      <ul class="rules">
+        <li><b>Read the link first</b><span>Your camera shows the address before it opens it. This one said <code id="this-host">findastra.github.io</code>. Did you read it? No.</span></li>
+        <li><b>A QR code is a link from a stranger</b><span>Because it is. Stickers on parking meters, posters and menus get covered with fake ones all the time.</span></li>
+        <li><b>Never log in or pay on a page a QR code opened</b><span>Type the address yourself, or open the app you already have.</span></li>
+        <li><b>Give away less</b><span>A VPN hides your IP. Brave, Firefox in strict mode and Safari hand out less of the rest.</span></li>
+      </ul>
+      <a class="cta" href="./">Fix all of it: Ghost Protocol &rarr;</a>
+
+      <div class="kept">
+        <h3>What this page kept</h3>
+        <p>Relax, this one's a dare, not a scam. For the wall below it kept <strong>one line: your device, browser, battery and the time.</strong> No IP, no location, no name. Everything else on this page was worked out on your phone, or looked up just for you and thrown away.</p>
+        <p>A real scam keeps all of it.</p>
+        <button class="btn" id="unfell" type="button" hidden>Get me off the wall</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wall" aria-labelledby="wall-title">
+    <div class="wrap">
+      <h2 class="section-title" id="wall-title">Wall of <em>idiots</em></h2>
+      <p class="wall-sub">Everyone who fell for it, newest first. This is all the wall knows about them.</p>
+      <p class="notice" id="wall-notice" hidden></p>
+      <ol class="wall-list" id="wall-list" reversed></ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">A dare by Astra. Part of <a href="./">Ghost Protocol</a>, a free personal cybersecurity checklist.</div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+
+  // Address of the Dare Wall worker (worker/dare-wall-setup-20261128.md). Empty = preview mode: the reveal works,
+  // the counter and wall show clearly marked sample rows, and nothing is sent anywhere except the location lookup.
+  var WALL_URL = '';
+  var KEY = 'ghost-dare-20261128';
+  var PREVIEW = !WALL_URL;
+  var started = Date.now();
+
+  var ua = navigator.userAgent || '';
+  var touch = (navigator.maxTouchPoints || 0) > 1;
+
+  /* ---------- small helpers (everything from outside goes in as text, never HTML) ---------- */
+  function $(id){ return document.getElementById(id); }
+  function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text != null) e.textContent = String(text); return e; }
+  function fmt(n){ return Number(n).toLocaleString('en-US'); }
+  function within(p, ms){ return Promise.race([p, new Promise(function(r){ setTimeout(function(){ r(null); }, ms); })]).catch(function(){ return null; }); }
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e){ return null; } }
+  function save(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  function ago(ts){
+    var s = Math.max(0, Math.round((Date.now() - ts) / 1000));
+    if(s < 45) return 'just now';
+    var m = Math.round(s / 60); if(m < 60) return m + 'm ago';
+    var h = Math.round(m / 60); if(h < 24) return h + 'h ago';
+    var d = Math.round(h / 24); return d + 'd ago';
+  }
+
+  /* ---------- tiles ---------- */
+  var tiles = {};
+  function tile(group, id, label, value, snark, cls){
+    var box = el('div', 'tile' + (cls ? ' ' + cls : ''));
+    box.appendChild(el('div', 'tile-label', label));
+    var v = el('div', 'tile-value', value); box.appendChild(v);
+    var s = el('div', 'tile-snark', snark || ''); box.appendChild(s);
+    $('g-' + group).appendChild(box);
+    tiles[id] = { v: v, s: s };
+  }
+  function set(id, value, snark){
+    var t = tiles[id]; if(!t) return;
+    if(value != null) t.v.textContent = String(value);
+    if(snark != null) t.s.textContent = String(snark);
+  }
+
+  /* ---------- the device, in the same words the wall uses ---------- */
+  function describe(model){
+    var device = 'Mystery device', os = 'Some OS';
+    if(/iPhone/.test(ua)){ device = 'iPhone'; os = 'iOS'; }
+    else if(/iPad/.test(ua)){ device = 'iPad'; os = 'iPadOS'; }
+    else if(/Android/.test(ua)){ device = /Mobile/.test(ua) ? 'Android phone' : 'Android tablet'; os = 'Android'; }
+    else if(/CrOS/.test(ua)){ device = 'Chromebook'; os = 'ChromeOS'; }
+    else if(/Windows/.test(ua)){ device = 'Windows PC'; os = 'Windows'; }
+    else if(/Macintosh/.test(ua)){ if(touch){ device = 'iPad'; os = 'iPadOS'; } else { device = 'Mac'; os = 'macOS'; } }
+    else if(/Linux/.test(ua)){ device = 'Linux PC'; os = 'Linux'; }
+    if(os === 'Android' && model){
+      var m = String(model).trim();
+      if(/^[A-Za-z0-9][A-Za-z0-9 ()._+-]{1,23}$/.test(m) && /[0-9]/.test(m)) device = m;
+    }
+    var browser = 'Some browser';
+    if(/Instagram/.test(ua)) browser = "Instagram's browser";
+    else if(/FBAN|FBAV|FB_IAB/.test(ua)) browser = "Facebook's browser";
+    else if(/Snapchat/.test(ua)) browser = "Snapchat's browser";
+    else if(/TikTok|musical_ly|BytedanceWebview/.test(ua)) browser = "TikTok's browser";
+    else if(/SamsungBrowser/.test(ua)) browser = 'Samsung Internet';
+    else if(/DuckDuckGo/.test(ua)) browser = 'DuckDuckGo';
+    else if(/EdgA|EdgiOS|Edg\//.test(ua)) browser = 'Edge';
+    else if(/OPR\/|Opera/.test(ua)) browser = 'Opera';
+    else if(/FxiOS|Firefox\//.test(ua)) browser = 'Firefox';
+    else if(/CriOS|Chrome\//.test(ua)) browser = 'Chrome';
+    else if(/Safari\//.test(ua)) browser = 'Safari';
+    return { device: device, os: os, browser: browser };
+  }
+  function osWithVersion(base, hints){
+    var m;
+    if(base === 'iOS' || base === 'iPadOS'){ m = ua.match(/OS (\d+)[_.](\d+)/); return m ? base + ' ' + m[1] + '.' + m[2] : base; }
+    if(base === 'Android'){ m = ua.match(/Android (\d+(?:\.\d+)?)/); return m ? 'Android ' + m[1] : base; }
+    if(base === 'Windows' && hints && hints.platformVersion){
+      return parseInt(hints.platformVersion, 10) >= 13 ? 'Windows 11' : 'Windows 10';
+    }
+    if(base === 'macOS' && hints && hints.platformVersion){ return 'macOS ' + hints.platformVersion.split('.').slice(0, 2).join('.'); }
+    return base;
+  }
+  function browserVersion(){
+    var m = ua.match(/(?:SamsungBrowser|EdgA|EdgiOS|Edg|OPR|FxiOS|Firefox|CriOS|Chrome)\/(\d+)/) || ua.match(/Version\/(\d+(?:\.\d+)?)/);
+    return m ? m[1] : '';
+  }
+  function gpu(){
+    try {
+      var c = document.createElement('canvas');
+      var gl = c.getContext('webgl') || c.getContext('experimental-webgl');
+      if(!gl) return null;
+      var dbg = gl.getExtension('WEBGL_debug_renderer_info');
+      return dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : null;
+    } catch(e){ return null; }
+  }
+  function canvasPrint(){
+    try {
+      var c = document.createElement('canvas'); c.width = 240; c.height = 34;
+      var x = c.getContext('2d'); if(!x) return null;
+      x.textBaseline = 'top'; x.font = "15px 'Arial'";
+      x.fillStyle = '#f11'; x.fillRect(0, 0, 240, 34);
+      x.fillStyle = '#080505'; x.fillText('I dare you, idiot 0.42', 2, 3);
+      x.fillStyle = 'rgba(255,240,230,.7)'; x.fillText('I dare you, idiot 0.42', 4, 6);
+      var d = c.toDataURL(), h = 0;
+      for(var i = 0; i < d.length; i++){ h = ((h << 5) - h + d.charCodeAt(i)) | 0; }
+      return Math.abs(h).toString(16).padStart(8, '0');
+    } catch(e){ return null; }
+  }
+
+  var browserTz = 'unknown';
+  try { browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || 'unknown'; } catch(e){}
+  var base = describe(null);
+
+  /* ---------- Exhibit A: where you are (filled by the lookup) ---------- */
+  tile('where', 'ip', 'Your IP address', 'Looking…', "Your address on the internet. Every site you open gets it.", 'hot wide');
+  tile('where', 'city', 'Your city, roughly', 'Looking…', 'Close enough to be creepy.', 'hot wide');
+  tile('where', 'region', 'Region', 'Looking…', 'Now I know which state to blame.');
+  tile('where', 'isp', 'Your internet provider', 'Looking…', 'They know way more than this page does.');
+  tile('where', 'vpn', 'VPN check', 'Checking…', '', 'wide');
+  var now = new Date();
+  var hh = now.getHours();
+  var clock = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  tile('where', 'time', 'Your local time', clock + ' (' + browserTz.replace(/_/g, ' ') + ')',
+    hh < 5 ? "It's " + clock + '. Go to bed.' :
+    hh < 9 ? 'Up early making bad choices.' :
+    hh < 17 ? "Shouldn't you be working?" : 'Big night, huh?', 'wide');
+
+  /* ---------- Exhibit B: what you're holding ---------- */
+  tile('device', 'device', 'Device', base.device, 'Nice. Shame about the judgment.');
+  tile('device', 'os', 'Operating system', osWithVersion(base.os, null), 'Down to the version number.');
+  var bv = browserVersion();
+  tile('device', 'browser', 'Browser', base.browser + (bv ? ' ' + bv : ''),
+    /'s browser$/.test(base.browser) ? 'Scanned it from inside an app. Bold.' : "Opened a stranger's link without blinking.");
+  tile('device', 'battery', 'Battery', navigator.getBattery ? 'Checking…' : 'Hidden by your browser',
+    navigator.getBattery ? '' : 'Your browser kept this one secret. Lucky.');
+  var dpr = window.devicePixelRatio || 1;
+  tile('device', 'screen', 'Screen', screen.width + ' × ' + screen.height + ' at ' + (Math.round(dpr * 100) / 100) + 'x', 'Measured you for a clown suit.');
+  var g = gpu();
+  tile('device', 'gpu', 'Graphics chip', g || 'Hidden by your browser', g ? 'Your exact graphics chip. From a sticker.' : 'Your browser hid this. Good for it.', 'wide');
+  var cores = navigator.hardwareConcurrency, mem = navigator.deviceMemory;
+  tile('device', 'specs', 'Processor and memory',
+    (cores ? cores + ' cores' : 'cores hidden') + ' · ' + (mem ? 'about ' + mem + ' GB RAM' : 'RAM hidden'),
+    'Specs leaked.', 'wide');
+  tile('device', 'touch', 'Touch points', navigator.maxTouchPoints ? navigator.maxTouchPoints + ' at once' : 'None',
+    navigator.maxTouchPoints ? 'Thumbs detected.' : 'No touch screen. You used a mouse to fall for this.');
+
+  /* ---------- Exhibit C: your habits ---------- */
+  var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'unknown']).join(', ');
+  tile('habits', 'lang', 'Languages', langs, 'Now I know what language to roast you in.', 'wide');
+  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  tile('habits', 'theme', 'Dark mode', dark ? 'On' : 'Off', dark ? "Dark mode won't hide you." : 'Light mode. Bold.');
+  var conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  tile('habits', 'net', 'Connection', conn && conn.effectiveType ? conn.effectiveType.toUpperCase() + (conn.downlink ? ', about ' + conn.downlink + ' Mbps' : '') : 'Hidden by your browser',
+    conn && conn.effectiveType ? 'Fast enough to fall for this.' : '');
+  var dnt = navigator.doNotTrack === '1' || navigator.doNotTrack === 'yes' || window.doNotTrack === '1';
+  var gpc = navigator.globalPrivacyControl === true;
+  tile('habits', 'track', 'Asked not to be tracked?', (dnt || gpc) ? 'Yes' : 'No',
+    (dnt || gpc) ? "Asked not to be tracked, then scanned a stranger's sticker." : 'No "don\'t track me" signal at all.');
+  tile('habits', 'cookies', 'Cookies', navigator.cookieEnabled ? 'On' : 'Off', navigator.cookieEnabled ? 'Of course they are.' : 'Off. Respect.');
+  var fp = canvasPrint();
+  tile('habits', 'print', 'Your fingerprint', fp || 'Blocked', fp ? 'A code only your device draws. It follows you with cookies off.' : 'Your browser blocked it. The one smart thing you did today.', fp ? 'hot wide' : 'wide');
+  tile('habits', 'ref', 'How you got here', document.referrer ? document.referrer : 'Nothing came before',
+    document.referrer ? 'Your last page told on you.' : 'Straight from a sticker. No questions asked.', 'wide');
+
+  /* ---------- the slow ones ---------- */
+  var hintsP = (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues)
+    ? navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']).catch(function(){ return null; })
+    : Promise.resolve(null);
+  var batteryP = navigator.getBattery ? navigator.getBattery().catch(function(){ return null; }) : Promise.resolve(null);
+
+  within(hintsP, 1500).then(function(h){
+    if(!h) return;
+    var d = describe(h.model);
+    if(d.device !== base.device) set('device', d.device, 'Exact model. Nice. Shame about the judgment.');
+    set('os', osWithVersion(base.os, h));
+  });
+  within(batteryP, 1500).then(function(b){
+    if(!b){ if(navigator.getBattery) set('battery', 'Hidden by your browser', 'Your browser kept this one secret. Lucky.'); return; }
+    var pct = Math.round(b.level * 100);
+    set('battery', pct + '%' + (b.charging ? ', charging' : ''),
+      b.charging ? 'Plugged in, comfy, scanning random stickers.' :
+      pct <= 20 ? 'At ' + pct + '% and you spent it on this.' : pct + '% left. Spend it wisely. You aren\'t.');
+  });
+
+  function fillWhere(you){
+    set('ip', you.ip || 'Hidden');
+    set('city', you.city || "Couldn't pin it", you.city ? null : 'Not this time. Next sticker might.');
+    set('region', [you.region, you.country].filter(Boolean).join(', ') || 'Unknown');
+    set('isp', you.isp || 'Unknown');
+    if(you.timezone && browserTz !== 'unknown' && you.timezone !== browserTz){
+      set('vpn', "Your IP and your clock don't match", 'Using a VPN? Cute. Your clock snitched.');
+    } else if(you.timezone){
+      set('vpn', 'No VPN spotted', 'Your IP and your clock agree on where you are.');
+    } else {
+      set('vpn', 'Unknown', '');
+    }
+  }
+  function blockedWhere(){
+    ['ip', 'city', 'region', 'isp'].forEach(function(id){ set(id, 'Blocked'); });
+    set('ip', null, 'Something blocked the lookup. The one smart thing you did today.');
+    set('city', null, '');
+    set('vpn', 'Unknown', '');
+  }
+  function ipLookup(){
+    return within(fetch('https://ipapi.co/json/').then(function(r){ return r.json(); }), 6000).then(function(d){
+      if(!d || d.error) throw new Error('lookup');
+      return { ip: d.ip, city: d.city, region: d.region, country: d.country_name, isp: d.org, timezone: d.timezone };
+    });
+  }
+
+  /* ---------- the count and the wall ---------- */
+  var mine = load();
+  var tickerText = '';
+  function setCount(text){
+    tickerText = text;
+    var track = $('ticker'); track.textContent = '';
+    for(var i = 0; i < 8; i++){ var it = el('span', 'ticker-item'); it.appendChild(el('b', null, text)); track.appendChild(it); }
+    $('ticker-text').textContent = text;
+  }
+  function showNumber(n, again){
+    $('me-n').textContent = n == null ? '???' : fmt(n);
+    $('next-n').textContent = n == null ? '#next' : '#' + fmt(n + 1);
+    $('me-note').textContent = again ? 'and you came back. twice the idiot.' : '';
+  }
+  function renderWall(rows, meId, samples){
+    var list = $('wall-list'); list.textContent = '';
+    if(!rows.length){ list.appendChild(el('li', 'empty', 'Nobody yet. Wait. You.')); return; }
+    rows.forEach(function(r){
+      var me = meId != null && r.id === meId;
+      var li = el('li', 'row' + (me ? ' me' : '') + (samples && !me ? ' sample' : ''));
+      li.appendChild(el('span', 'row-n', '#' + fmt(r.n)));
+      var dev = el('span', 'row-dev', r.device);
+      if(me) dev.appendChild(el('span', 'row-tag', 'You'));
+      else if(samples) dev.appendChild(el('span', 'row-tag', 'Sample'));
+      li.appendChild(dev);
+      li.appendChild(el('span', 'row-when', ago(r.ts)));
+      var meta = [r.os, r.browser];
+      if(r.battery != null) meta.push(r.battery + '% battery' + (r.charging ? ', charging' : ''));
+      li.appendChild(el('span', 'row-meta', meta.join(' · ')));
+      list.appendChild(li);
+    });
+  }
+  function notice(text){ var n = $('wall-notice'); n.textContent = text; n.hidden = !text; }
+
+  function preview(){
+    setCount('??? people fell for it');
+    showNumber(null, false);
+    notice("Preview: the counter isn't connected yet, so nobody is counted and the rows below are samples.");
+    Promise.all([within(hintsP, 1500), within(batteryP, 1500)]).then(function(res){
+      var d = describe(res[0] && res[0].model), b = res[1];
+      var t = Date.now();
+      renderWall([
+        { id: -1, n: 1338, device: d.device, os: d.os, browser: d.browser, battery: b ? Math.round(b.level * 100) : null, charging: b ? b.charging : null, ts: t },
+        { id: 2, n: 1337, device: 'Pixel 8', os: 'Android', browser: 'Chrome', battery: 12, charging: 0, ts: t - 3 * 60e3 },
+        { id: 3, n: 1336, device: 'iPhone', os: 'iOS', browser: 'Safari', battery: 64, charging: 1, ts: t - 9 * 60e3 },
+        { id: 4, n: 1335, device: 'iPhone', os: 'iOS', browser: "Instagram's browser", battery: 31, charging: 0, ts: t - 26 * 60e3 },
+        { id: 5, n: 1334, device: 'SM-S918B', os: 'Android', browser: 'Samsung Internet', battery: 88, charging: 0, ts: t - 70 * 60e3 },
+        { id: 6, n: 1333, device: 'Windows PC', os: 'Windows', browser: 'Edge', battery: null, charging: null, ts: t - 3 * 3600e3 }
+      ], -1, true);
+    });
+  }
+
+  function getWall(){
+    return within(fetch(WALL_URL + '/wall', { cache: 'no-store' }).then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); }), 6000);
+  }
+  function post(path, body){
+    return fetch(WALL_URL + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function draw(data){
+    setCount(fmt(data.count) + (data.count === 1 ? ' person fell for it' : ' people fell for it'));
+    renderWall(data.recent || [], mine && mine.id);
+  }
+  function offline(){
+    setCount('Too many idiots. Counter jammed.');
+    showNumber(mine ? mine.n : null, !!mine);
+    notice("The wall didn't load. Try again in a minute.");
+    renderWall([], null);
+  }
+
+  function addMe(){
+    return Promise.all([within(hintsP, 1500), within(batteryP, 1500)]).then(function(res){
+      var body = { touch: touch };
+      if(res[0] && res[0].model) body.model = res[0].model;
+      if(res[1]){ body.battery = Math.round(res[1].level * 100); body.charging = !!res[1].charging; }
+      return post('/fell', body);
+    }).then(function(r){
+      mine = { n: r.n, id: r.id, token: r.token };
+      save(mine);
+      showNumber(r.n, false);
+      $('unfell').hidden = false;
+      return getWall().then(function(d){ if(d) draw(d); });
+    });
+  }
+
+  if(PREVIEW){
+    preview();
+    ipLookup().then(fillWhere).catch(blockedWhere);
+  } else {
+    setCount('Counting idiots…');
+    getWall().then(function(data){
+      if(data && data.you && data.you.ip) fillWhere(data.you);
+      else ipLookup().then(fillWhere).catch(blockedWhere);
+      if(!data){ offline(); return; }
+      draw(data);
+      if(mine){
+        showNumber(mine.n, true);
+        if(mine.id != null) $('unfell').hidden = false;
+        return;
+      }
+      showNumber(null, false); $('me-n').textContent = '…';
+      return addMe();
+    }).catch(function(){ if(!mine) showNumber(null, false); });
+  }
+
+  $('unfell').addEventListener('click', function(){
+    var btn = this;
+    if(!mine || mine.id == null){ btn.disabled = true; return; }
+    btn.disabled = true; btn.textContent = 'Removing…';
+    post('/unfell', { id: mine.id, token: mine.token }).then(function(r){
+      btn.textContent = r.removed ? 'Removed. Coward. You still count.' : 'Already gone.';
+      mine.id = null; mine.token = null; save(mine);
+      return getWall().then(function(d){ if(d) draw(d); });
+    }).catch(function(){ btn.disabled = false; btn.textContent = "Didn't work. Try again"; });
+  });
+
+  $('this-host').textContent = location.host || 'findastra.github.io';
+
+  setInterval(function(){
+    var s = Math.floor((Date.now() - started) / 1000);
+    $('stare').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }, 1000);
+})();
+</script>
+</body>
+</html>

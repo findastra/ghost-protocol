@@ -563,6 +563,38 @@
     .footer-app{grid-column:1 / -1; margin-left:0; white-space:normal; text-align:center;}
     .footer-app::before{content:none;}
   }
+
+  /* ---------- phones: a compact header and a one-line footer (Astra, 2026-11-28: "a smaller top header, like 5 Architect
+     could be up in the top right corner ... closer together"; the footer's GitHub icon on its own row was an awkward gap).
+     Header: logo on the left, visits and clearance in the top right; the progress bar under them with the sound button.
+     Footer: By Astra, sparkle, photostar, sparkle, Find Out More and the GitHub icon on one line that never wraps; the
+     "Open-sourced on GitHub" line sits right under it. ---------- */
+  @media (max-width:760px){
+    .hud{padding:8px 14px; margin-bottom:16px;}
+    .hud-row{display:grid; grid-template-columns:auto 1fr auto; grid-template-areas:"logo . stats" "prog prog sound"; gap:4px 10px; align-items:center;}
+    .hud-logo{grid-area:logo; font-size:12px; padding:2px 0; gap:6px;}
+    .hud-logo svg{width:18px; height:18px;}
+    .hud-stats{grid-area:stats; margin:0; flex-wrap:nowrap; gap:12px;}
+    .hud-stat b{font-size:13px;}
+    .hud-stat span{font-size:9.5px;}
+    .hud-stat-note{display:none;}
+    .hud-progress{grid-area:prog; min-width:0;}
+    .sound-toggle{grid-area:sound; margin:0; width:28px; height:28px;}
+    .sound-toggle svg{width:14px; height:14px;}
+
+    .unified-footer{padding:12px clamp(8px, 3vw, 20px) 10px;}
+    .astra-footer{gap:4px;}
+    .footer-app{white-space:nowrap; font-size:clamp(9.5px, 3vw, 11.5px);}
+    .hud-stat{gap:0;}
+    .hud-stat span{line-height:1.15;}
+    .footer-line{grid-template-columns:repeat(5, auto); grid-template-areas:"by spark star more icons"; gap:4px clamp(5px, 2vw, 10px);}
+    .footer-title{font-size:clamp(11px, 3.4vw, 13px); white-space:nowrap;}
+    .footer-icons{display:inline-flex; width:auto; gap:0;}
+    .footer-icons a{width:30px; height:30px; max-width:none; aspect-ratio:auto;}
+    .footer-icons svg{width:22px; height:22px;}
+    .footer-star img{width:clamp(34px, 11vw, 48px); height:auto;}
+    .footer-more > .footer-title::before{margin-right:clamp(5px, 2vw, 10px);}
+  }
 </style>
 
 <canvas id="matrix-rain" aria-hidden="true"></canvas>
@@ -1970,7 +2002,9 @@ function celebrate(){
 ========================================================= */
 function renderVisits(n, isLocal){
   document.getElementById('stat-visits').textContent = n;
-  document.getElementById('stat-visits-label').textContent = isLocal ? 'visits (this browser)' : 'global visits';
+  var label = document.getElementById('stat-visits-label');
+  label.textContent = isLocal ? 'visits' : 'global visits';
+  if(isLocal){ var note = document.createElement('span'); note.className = 'hud-stat-note'; note.textContent = ' (this browser)'; label.appendChild(note); }
 }
 (function initCounter(){
   if(!(window.claude && window.claude.use)){

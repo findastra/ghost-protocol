@@ -79,7 +79,16 @@ Near the bottom of the page, above the footer, a live readout panel shows 39 rea
 
 Click any widget to expand it in place: every one explains **exactly how the check works** under the hood, and where a browser can genuinely do something about it, an explicit numbered "how to reduce it" list with its own small checkboxes — same worksheet pattern as the checklist items above. Widgets that are just a status flag (online status, viewport size, color depth) say so plainly instead of inventing steps to block something that isn't really a privacy concern.
 
-This is intentionally framed as privacy education, not a pass/fail audit — most of the 41 checklist items above genuinely can't be verified by a webpage (there's no way for a page to check whether you actually use a password manager). What's shown here is exactly what a webpage *can* check, so the exposure feels concrete rather than abstract. If your browser or an extension blocks the IP lookup, the panel says so plainly — that's itself a sign the block is working.
+Every widget carries a small mark under its value, and only the things you can actually change are graded (2026-11-28):
+
+- **✓ passing**: a leak you can close is closed (ad/tracker blocker detected, canvas blocked, no WebRTC IP, and so on).
+- **✗ leaking**: a leak you can fix is open. Click the widget for the steps.
+- **— can't hide**: a plain fact about your device (screen, CPU cores, language, dark mode). These never count against you.
+- **site's job**: connection security (HTTPS) is up to the website, so it is marked but not scored.
+
+A score line under the intro reads "N of M fixable leaks closed". The six IP-lookup widgets count as one leak (one VPN fixes all six), and the referrer only counts when a site actually sent one. The VPN check compares what your IP's clock and your browser's clock read, so two names for the same time zone don't look like a VPN.
+
+The grade covers only the panel. Most of the 41 checklist items above genuinely can't be verified by a webpage (there's no way for a page to check whether you actually use a password manager). What's shown here is exactly what a webpage *can* check, so the exposure feels concrete rather than abstract. If your browser or an extension blocks the IP lookup, the panel says so plainly — that's itself a sign the block is working.
 
 **Is 39 widgets "enough"?** Pretty close to as far as this idea sensibly goes — it now covers every category a plain webpage can genuinely check: your network/location, your exact hardware and rendering fingerprint (including the classic canvas-fingerprint and WebRTC-leak tricks trackers actually use), and every real browser-exposed privacy signal, including the newer Global Privacy Control alongside the older Do Not Track. Going meaningfully further would mean padding with near-duplicate or purely trivial signals rather than anything new — so this is treated as the practical ceiling unless something genuinely different comes to mind.
 
